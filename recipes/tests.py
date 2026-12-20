@@ -1,3 +1,8 @@
 from django.test import TestCase
 
-# Create your tests here.
+
+class HomeViewTests(TestCase):
+    def test_home_route_returns_welcome_message(self):
+        response = self.client.get('/recipes/')
+
+        self.assertContains(response, 'Bem-vindo ao site de receitas!')
