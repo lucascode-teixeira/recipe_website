@@ -1,13 +1,15 @@
 {% include "recipes/partials/head.html" %}
 <body>
-    <header class="site-header">
-        <a class="site-header__home" href="{% url 'home' %}">
-            <i class="fa-solid fa-utensils site-header__icon" aria-hidden="true"></i>
-            <h1>Bem-vindo ao site de receitas!</h1>
-        </a>
-    </header>
+{% include "recipes/partials/header.html" %}
     <main>
-        <p>Encontre inspiração para sua próxima refeição.</p>
+        <div class="search-container">
+        <div class="container">
+            <form class="search-form" action="/" method="get">
+                <input id="search" class="search-input" type="text" placeholder="Pesquisar receitas..." />
+                <button class="search-button" type="submit"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
+            </form>
+        </div>
+        </div>
     </main>
 </body>
 </html>
