@@ -11,7 +11,8 @@
                 <h2 class="section-title">{{ recipe.title }}</h2>
                 <p class="section-description">{{ recipe.description }}</p>
                 <div class="recipe-meta">
-                    <span><i class="fa-solid fa-clock" aria-hidden="true"></i> {{ recipe.cooking_time }} min</span>
+                    <span><i class="fa-solid fa-clock" aria-hidden="true"></i> Preparo: {{ recipe.preparation_time }} min</span>
+                    <span><i class="fa-solid fa-fire" aria-hidden="true"></i> Cozimento: {{ recipe.cooking_time }} min</span>
                     <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> {{ recipe.get_difficulty_display }}</span>
                 </div>
             </header>
