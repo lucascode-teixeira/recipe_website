@@ -1,0 +1,40 @@
+{% include "recipes/partials/head.html" %}
+
+<body>
+    {% include "recipes/partials/header.html" %}
+
+    <main class="recipe-detail">
+        <a class="recipe-detail__back" href="{% url 'home' %}">← Voltar às receitas</a>
+        <article>
+            <header class="recipe-detail__header">
+                <p class="section-eyebrow">Receita</p>
+                <h2 class="section-title">{{ recipe.title }}</h2>
+                <p class="section-description">{{ recipe.description }}</p>
+                <div class="recipe-meta">
+                    <span><i class="fa-solid fa-clock" aria-hidden="true"></i> {{ recipe.cooking_time }} min</span>
+                    <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> {{ recipe.get_difficulty_display }}</span>
+                </div>
+            </header>
+
+            <section class="recipe-detail__section" aria-labelledby="ingredients-title">
+                <h3 id="ingredients-title">Ingredientes</h3>
+                <div class="recipe-detail__text">{{ recipe.ingredients|linebreaks }}</div>
+            </section>
+
+            <section class="recipe-detail__section" aria-labelledby="instructions-title">
+                <h3 id="instructions-title">Modo de preparo</h3>
+                <div class="recipe-detail__text">{{ recipe.instructions|linebreaks }}</div>
+            </section>
+
+            {% if recipe.source_url %}
+            <section class="recipe-detail__section" aria-labelledby="references-title">
+                <h3 id="references-title">Referência</h3>
+                <p><a class="recipe-detail__reference" href="{{ recipe.source_url }}" target="_blank" rel="noopener noreferrer">Ver a fonte desta receita ↗</a></p>
+            </section>
+            {% endif %}
+        </article>
+    </main>
+
+    {% include "recipes/partials/footer.html" %}
+</body>
+</html>

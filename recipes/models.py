@@ -11,6 +11,7 @@ class Recipe(models.Model):
     description = models.TextField()
     ingredients = models.TextField()
     instructions = models.TextField()
+    source_url = models.URLField(blank=True, help_text="Link da receita original ou da referência")
     cooking_time = models.PositiveIntegerField(help_text="Tempo de preparo em minutos")
     difficulty = models.CharField(max_length=10, choices=Difficulty.choices, default=Difficulty.EASY)
     created_at = models.DateTimeField(auto_now_add=True)
