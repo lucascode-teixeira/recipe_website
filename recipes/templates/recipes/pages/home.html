@@ -1,15 +1,59 @@
 {% include "recipes/partials/head.html" %}
+
 <body>
-{% include "recipes/partials/header.html" %}
+    {% include "recipes/partials/header.html" %}
+    {% include "recipes/partials/search.html" %}
+
     <main>
-        <div class="search-container">
-        <div class="container">
-            <form class="search-form" action="/" method="get">
-                <input id="search" class="search-input" type="text" placeholder="Pesquisar receitas..." />
-                <button class="search-button" type="submit"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
-            </form>
-        </div>
-        </div>
+        <section class="recipes-section" aria-labelledby="recipes-title">
+            <div class="section-heading">
+                <p class="section-eyebrow">Feito para compartilhar</p>
+                <h2 class="section-title" id="recipes-title">Um bom prato muda o dia.</h2>
+                <p class="section-description">Encontre inspiração para cozinhar com carinho, usando ingredientes simples e muito sabor.</p>
+            </div>
+            <div class="recipe-grid">
+                <article class="recipe-card">
+                    <div class="recipe-cover recipe-cover--tomato" role="img" aria-label="Ilustração de uma receita de tomate">
+                        <i class="fa-solid fa-bowl-food recipe-cover__icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="recipe-content">
+                        <p class="recipe-category">Favorito da casa</p>
+                        <h3 class="recipe-title">Massa ao molho de tomate</h3>
+                        <div class="recipe-meta">
+                            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> 30 min</span>
+                            <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> Fácil</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="recipe-card">
+                    <div class="recipe-cover recipe-cover--herbs" role="img" aria-label="Ilustração de uma receita com ervas">
+                        <i class="fa-solid fa-leaf recipe-cover__icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="recipe-content">
+                        <p class="recipe-category">Leve e gostoso</p>
+                        <h3 class="recipe-title">Salada fresca da estação</h3>
+                        <div class="recipe-meta">
+                            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> 15 min</span>
+                            <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> Fácil</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="recipe-card">
+                    <div class="recipe-cover recipe-cover--golden" role="img" aria-label="Ilustração de uma receita dourada">
+                        <i class="fa-solid fa-cookie-bite recipe-cover__icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="recipe-content">
+                        <p class="recipe-category">Um toque especial</p>
+                        <h3 class="recipe-title">Bolo caseiro de domingo</h3>
+                        <div class="recipe-meta">
+                            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> 50 min</span>
+                            <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> Fácil</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
+    {% include "recipes/partials/footer.html" %}
 </body>
 </html>

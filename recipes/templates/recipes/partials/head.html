@@ -1,91 +1,12 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site de Receitas</title>
+    <meta name="theme-color" content="#183b32">
+    <title>Receitas da Casa</title>
+    <link rel="icon" type="image/png" href="{% static 'recipes/utensils-solid.png' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
-    <style>
-        .site-header {
-            background-color: #120d0d;
-            padding: 1rem;
-            text-align: center;
-            border-radius: 0.75rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .site-header__home {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .site-header__icon {
-            font-size: 2rem;
-        }
-
-        a {
-            text-decoration: none;
-            color: white;
-        }
-
-        .search-form {
-            position: relative;
-            max-width: 600px;
-            margin: 0 auto;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .search-input {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 0.5rem 2.5rem 0.5rem 0.75rem;
-            border: 0.5px solid #ccc;
-            border-radius: 0.35rem;
-            transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            background-color: #e0e0e0d1;
-
-        }
-
-        .search-button {
-            position: absolute;
-            top: 50%;
-            height: 100%;
-            right: 0.10rem;
-            transform: translateY(-50%);
-            padding: 0.4rem 0.55rem;
-            border: 0.5px solid #ccc;
-            border-radius: 0.35rem;
-            color: #333;
-            background-color: #e0e0e0d1;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .search-input:hover,
-        .search-input:focus {
-            color: #333;
-            background-color: #f9f9f9;
-            border-color: #007BFF;
-            box-shadow: 0 0 0 0.5px rgba(0, 123, 255, 0.25);
-            outline: 1px solid rgba(0, 123, 255, 0.5);
-
-        }
-
-        .search-button:hover,
-        .search-button:focus {
-            background-color: #e0e0e0;
-            box-shadow: 0 0 0 0.5px rgba(0, 123, 255, 0.25);
-            outline: 1px solid rgba(0, 123, 255, 0.5);
-        }
-
-        .container {
-            margin: 2rem auto;
-        }
-
-    </style>
 </head>
