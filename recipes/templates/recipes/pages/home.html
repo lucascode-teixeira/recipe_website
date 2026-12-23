@@ -15,27 +15,27 @@
                 {% for recipe in recipes %}
                 {% cycle 'tomato' 'herbs' 'golden' as cover_style silent %}
                 <article class="recipe-card">
-                    {% if cover_style == 'tomato' %}
-                    <a class="recipe-cover-link" href="{% url 'recipe_detail' recipe.id %}" aria-label="Ver detalhes de {{ recipe.title }}">
-                    {% endif %}
-                    <div class="recipe-cover recipe-cover--{{ cover_style }}" role="img" aria-label="Ilustração de uma receita">
-                        <i class="fa-solid fa-bowl-food recipe-cover__icon" aria-hidden="true"></i>
-                    </div>
-                    {% if cover_style == 'tomato' %}
-                    </a>
-                    {% endif %}
-                    <div class="recipe-content">
-                        <p class="recipe-category">{{ recipe.description }}</p>
-                        <h3 class="recipe-title">{{ recipe.title }}</h3>
-                        <div class="recipe-meta">
-                            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> Preparo: {{ recipe.preparation_time }} min</span>
-                            <span><i class="fa-solid fa-fire" aria-hidden="true"></i> Cozimento: {{ recipe.cooking_time }} min</span>
-                            <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> {{ recipe.get_difficulty_display }}</span>
+                    <a class="recipe-card-link" href="{% url 'recipe_detail' recipe.id %}" aria-label="Ver detalhes de {{ recipe.title }}">
+                        <div class="recipe-cover recipe-cover--{{ cover_style }}" role="img" aria-label="Ilustração de uma receita">
+                            <i class="fa-solid fa-bowl-food recipe-cover__icon" aria-hidden="true"></i>
                         </div>
-                    </div>
+                        <div class="recipe-content">
+                            <p class="recipe-category">{{ recipe.description }}</p>
+                            <h3 class="recipe-title">{{ recipe.title }}</h3>
+                            <div class="recipe-meta">
+                                <span><i class="fa-solid fa-clock" aria-hidden="true"></i> Preparo: {{ recipe.preparation_time }} min</span>
+                                <span><i class="fa-solid fa-fire" aria-hidden="true"></i> Cozimento: {{ recipe.cooking_time }} min</span>
+                                <span><i class="fa-solid fa-seedling" aria-hidden="true"></i> {{ recipe.get_difficulty_display }}</span>
+                            </div>
+                        </div>
+                    </a>
                 </article>
                 {% empty %}
+                {% if query %}
+                <p>Nenhuma receita encontrada para “{{ query }}”. Tente outro termo.</p>
+                {% else %}
                 <p>Ainda não há receitas cadastradas. Adicione uma pelo shell do Django ou pelo admin.</p>
+                {% endif %}
                 {% endfor %}
             </div>
         </section>

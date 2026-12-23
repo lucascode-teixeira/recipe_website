@@ -18,7 +18,7 @@ class HomeViewTests(TestCase):
     def test_home_route_uses_site_favicon(self):
         response = self.client.get('/recipes/')
 
-        self.assertContains(response, 'href="/static/recipes/utensils-solid.png"')
+        self.assertContains(response, 'href="/static/recipes/favicon-receitas.png"')
 
     def test_recipe_pages_display_preparation_and_cooking_times(self):
         recipe = Recipe.objects.create(

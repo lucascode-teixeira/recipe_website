@@ -1,9 +1,12 @@
 <div class="search-container">
     <div class="container">
-        <form class="search-form" action="/" method="get">
+        <form class="search-form" action="{% url 'home' %}" method="get">
             <label class="sr-only" for="search">Pesquisar receitas</label>
-            <input id="search" class="search-input" type="search" name="q" placeholder="O que vamos cozinhar hoje?" />
+            <input id="search" class="search-input" type="search" name="q" value="{{ query }}" placeholder="O que vamos cozinhar hoje?" />
             <button class="search-button" type="submit" aria-label="Pesquisar"><i class="fa-solid fa-search" aria-hidden="true"></i></button>
         </form>
+        {% if query %}
+        <p class="search-feedback">Buscando por “{{ query }}” · <a href="{% url 'home' %}">Limpar busca</a></p>
+        {% endif %}
     </div>
 </div>

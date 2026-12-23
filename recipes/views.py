@@ -1,10 +1,26 @@
 from django.shortcuts import get_object_or_404, render
+from django.db.models import Q
+
 from .models import Recipe
 
 
 def home(request):
-    recipes = Recipe.objects.order_by("-created_at")
-    return render(request, "recipes/pages/home.html", {"recipes": recipes})
+    query = request.GET.get("q", "").strip()
+    recipes = Recipe.objects.all()
+
+    if query:
+        recipes = recipes.filter(
+            Q(title__icontains=query)
+            | Q(description__icontains=query)
+            | Q(ingredients__icontains=query)
+        )
+
+    recipes = recipes.order_by("-created_at")
+    return render(
+        request,
+        "recipes/pages/home.html",
+        {"recipes": recipes, "query": query},
+    )
 
 
 def recipe_detail(request, recipe_id):
