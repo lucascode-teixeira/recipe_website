@@ -5,6 +5,7 @@
 
     <main class="recipe-detail">
         <a class="recipe-detail__back" href="{% url 'home' %}">← Voltar às receitas</a>
+        <a class="recipe-form__submit recipe-detail__edit" href="{% url 'recipe_update' recipe.id %}">Editar receita</a>
         <article>
             <header class="recipe-detail__header">
                 <p class="section-eyebrow">Receita</p>

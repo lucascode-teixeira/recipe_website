@@ -1,0 +1,41 @@
+{% include "recipes/partials/head.html" %}
+
+<body>
+    {% include "recipes/partials/header.html" %}
+
+    <main class="recipe-detail">
+        {% if is_editing %}
+        <a class="recipe-detail__back" href="{% url 'recipe_detail' recipe.id %}">← Voltar à receita</a>
+        <h2 class="section-title recipe-form__title">Editar receita</h2>
+        {% else %}
+        <a class="recipe-detail__back" href="{% url 'home' %}">← Voltar às receitas</a>
+        <h2 class="section-title recipe-form__title">Adicionar receita</h2>
+        {% endif %}
+
+        <form class="recipe-form" method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+            <div class="recipe-form__field{% if field.errors %} recipe-form__field--error{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}<p class="recipe-form__error">{{ error }}</p>{% endfor %}
+            </div>
+            {% endfor %}
+
+            <div class="recipe-form__actions">
+                <button class="recipe-form__submit" type="submit">Salvar receita</button>
+                {% if is_editing %}
+                <a class="recipe-detail__back" href="{% url 'recipe_detail' recipe.id %}">Cancelar</a>
+                {% else %}
+                <a class="recipe-detail__back" href="{% url 'home' %}">Cancelar</a>
+                {% endif %}
+            </div>
+        </form>
+    </main>
+
+    {% include "recipes/partials/footer.html" %}
+</body>
+</html>

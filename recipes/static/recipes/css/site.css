@@ -254,6 +254,95 @@ a {
     margin-bottom: 0;
 }
 
+.recipe-form__title {
+    margin: 2rem 0 1.25rem;
+}
+
+.recipe-form__add-link,
+.recipe-form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    padding: 0.75rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-forest);
+    color: var(--color-paper);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.recipe-form__add-link:hover,
+.recipe-form__submit:hover {
+    transform: translateY(-1px);
+    background: #245446;
+}
+
+.recipe-detail__edit {
+    margin: 0 0 0 1rem;
+}
+
+.recipe-form {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(38, 51, 45, 0.07);
+    border-radius: 1rem;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-card);
+}
+
+.recipe-form__field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.recipe-form__field label {
+    color: var(--color-forest);
+    font-weight: 700;
+}
+
+.recipe-form__field input,
+.recipe-form__field textarea,
+.recipe-form__field select {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #d8d5ca;
+    border-radius: 0.65rem;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+}
+
+.recipe-form__field textarea {
+    resize: vertical;
+}
+
+.recipe-form__field input:focus,
+.recipe-form__field textarea:focus,
+.recipe-form__field select:focus {
+    outline: 3px solid rgba(217, 108, 69, 0.2);
+    border-color: var(--color-terracotta);
+}
+
+.recipe-form__field small {
+    color: var(--color-muted);
+}
+
+.recipe-form__error,
+.recipe-form__field--error label {
+    color: #a12f24;
+}
+
+.recipe-form__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
 .recipe-cover {
     position: relative;
     display: grid;

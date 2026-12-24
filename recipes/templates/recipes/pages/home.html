@@ -10,6 +10,7 @@
                 <p class="section-eyebrow">Feito para compartilhar</p>
                 <h2 class="section-title" id="recipes-title">Um bom prato muda o dia.</h2>
                 <p class="section-description">Encontre inspiração para cozinhar com carinho, usando ingredientes simples e muito sabor.</p>
+                <a class="recipe-form__submit recipe-form__add-link" href="{% url 'recipe_create' %}">Adicionar receita</a>
             </div>
             <div class="recipe-grid">
                 {% for recipe in recipes %}
